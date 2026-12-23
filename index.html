@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>RECEIPT CAMERA — 1-Bit Monochrome Thermal Camera &amp; Dithering PWA</title>
+    <meta
+      name="description"
+      content="Real-time 1-bit monochrome thermal receipt camera and WebAssembly dithering PWA. Shoot or import photos with 9 algorithms and export crisp 1-bit PNGs."
+    />
+    <meta
+      name="keywords"
+      content="receipt camera, thermal camera, 1-bit dithering, floyd steinberg, ordered bayer, atkinson, sierra, monochrome camera, webassembly dithering, pwa camera, xbvuno, Bruno Cerra"
+    />
+    <meta name="author" content="Bruno Cerra (xbvuno)" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="application-name" content="RECEIPT CAMERA" />
+    <link rel="canonical" href="https://xbvuno.github.io/receipt-camera/" />
+
+    <!-- Icons & PWA Manifest -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="RECEIPT CAMERA" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RECEIPT CAMERA" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://xbvuno.github.io/receipt-camera/" />
+    <meta property="og:title" content="RECEIPT CAMERA — 1-Bit Monochrome Thermal Camera &amp; Dithering PWA" />
+    <meta
+      property="og:description"
+      content="Real-time 1-bit monochrome thermal receipt camera and WebAssembly dithering PWA. Shoot or import photos with 9 algorithms and export crisp 1-bit PNGs."
+    />
+    <meta property="og:image" content="https://xbvuno.github.io/receipt-camera/og-banner.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="RECEIPT CAMERA — 1-bit monochrome thermal receipt camera and WebAssembly dithering PWA"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@xbvuno" />
+    <meta name="twitter:creator" content="@xbvuno" />
+    <meta name="twitter:title" content="RECEIPT CAMERA — 1-Bit Monochrome Thermal Camera &amp; Dithering PWA" />
+    <meta
+      name="twitter:description"
+      content="Real-time 1-bit monochrome thermal receipt camera and WebAssembly dithering PWA. Shoot or import photos with 9 algorithms and export crisp 1-bit PNGs."
+    />
+    <meta name="twitter:image" content="https://xbvuno.github.io/receipt-camera/og-banner.png" />
+    <meta
+      name="twitter:image:alt"
+      content="RECEIPT CAMERA — 1-bit monochrome thermal receipt camera and WebAssembly dithering PWA"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "@id": "https://xbvuno.github.io/receipt-camera/#app",
+        "name": "RECEIPT CAMERA",
+        "url": "https://xbvuno.github.io/receipt-camera/",
+        "description": "Real-time 1-bit monochrome thermal receipt camera and WebAssembly dithering PWA. Shoot or import photos with 9 algorithms and export crisp 1-bit PNGs.",
+        "applicationCategory": "PhotographyApplication",
+        "operatingSystem": "Any (PWA)",
+        "browserRequirements": "Requires JavaScript and WebAssembly",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "image": "https://xbvuno.github.io/receipt-camera/og-banner.png",
+        "isBasedOn": "https://dither.xbvuno.dev/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://xbvuno.dev/#person",
+          "name": "Bruno Cerra",
+          "url": "https://xbvuno.dev/"
+        },
+        "creator": {
+          "@id": "https://xbvuno.dev/#person"
+        },
+        "featureList": [
+          "Real-time 1-bit monochrome thermal paper viewport",
+          "9 WebAssembly dithering algorithms including Floyd-Steinberg, JJN, Stucki, Atkinson, Burkes, Sierra, Ordered Bayer, and animated Random noise",
+          "Native mobile Camera API controls with zoom, exposure, focus, and lens switching",
+          "Portrait-first aspect ratio cropping, 58mm thermal width presets, and divisible pixel scaling",
+          "Live Gamma, Blacks, Whites, Contrast, and Dithering adjustments",
+          "Local IndexedDB photo gallery with 1:1 swipe navigation, Web Share, and pure binary #000000/#FFFFFF PNG export",
+          "Offline-capable Progressive Web App (PWA)"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main
+        style="
+          min-height: 100vh;
+          margin: 0;
+          padding: 2rem 1.5rem;
+          background: #000000;
+          color: #ffffff;
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          max-width: 36rem;
+        "
+      >
+        <h1 style="margin: 0 0 0.75rem; font-size: 1.5rem; letter-spacing: 0.08em;">RECEIPT CAMERA</h1>
+        <p style="margin: 0 0 1rem; line-height: 1.6;">
+          A mobile-first 1-bit monochrome thermal receipt camera and WebAssembly dithering Progressive Web App by
+          <a href="https://xbvuno.dev/" style="color: #ffffff;">Bruno Cerra (xbvuno)</a>, based on
+          <a href="https://dither.xbvuno.dev/" style="color: #ffffff;">dither-dot</a>.
+        </p>
+        <p style="margin: 0 0 1rem; line-height: 1.6;">
+          Shoot live 1-bit thermal frames or import images using 9 WebAssembly dithering algorithms (Floyd-Steinberg,
+          JJN, Stucki, Atkinson, Burkes, Sierra, Ordered Bayer, Random, and Only Palette), adjust tone controls, and
+          export crisp black-and-white PNGs entirely offline in your browser.
+        </p>
+        <p style="margin: 0; opacity: 0.8;">
+          Please enable JavaScript and WebAssembly to use RECEIPT CAMERA.
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

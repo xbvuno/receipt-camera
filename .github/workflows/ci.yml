@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build (root base)
+        run: npm run build
+
+      - name: Build (GitHub Pages base)
+        run: npm run build:pages
+
+      - name: Verify Pages build output
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs';
+          import path from 'node:path';
+
+          const distDir = path.resolve('dist');
+          const requiredFiles = [
+            'index.html',
+            'sw.js',
+            'manifest.json',
+            'robots.txt',
+            'sitemap.xml',
+            '404.html',
+            'og-banner.png',
+            'favicon.svg',
+            'icon-192.png',
+            'icon-512.png',
+          ];
+
+          for (const rel of requiredFiles) {
+            const fullPath = path.join(distDir, rel);
+            if (!fs.existsSync(fullPath)) {
+              throw new Error(`Missing required build artifact: dist/${rel}`);
+            }
+          }
+
+          const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+          if (!indexHtml.includes('/receipt-camera/')) {
+            throw new Error('dist/index.html is missing expected /receipt-camera/ asset paths.');
+          }
+
+          const jsonLdMatch = indexHtml.match(
+            /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i
+          );
+          if (!jsonLdMatch) {
+            throw new Error('dist/index.html is missing JSON-LD structured data.');
+          }
+
+          const jsonLd = JSON.parse(jsonLdMatch[1]);
+          if (
+            jsonLd['@type'] !== 'WebApplication' ||
+            jsonLd.author?.['@id'] !== 'https://xbvuno.dev/#person'
+          ) {
+            throw new Error('JSON-LD must declare WebApplication linked to xbvuno.dev/#person.');
+          }
+
+          const manifest = JSON.parse(
+            fs.readFileSync(path.join(distDir, 'manifest.json'), 'utf8')
+          );
+          if (manifest.start_url !== './' || manifest.scope !== './') {
+            throw new Error('dist/manifest.json must use relative start_url and scope.');
+          }
+
+          const walk = (dir) => {
+            const out = [];
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const p = path.join(dir, entry.name);
+              if (entry.isDirectory()) out.push(...walk(p));
+              else out.push(p);
+            }
+            return out;
+          };
+
+          const builtFiles = walk(distDir).filter((f) => /\.(html|css)$/i.test(f));
+          const brokenUrlPatterns = [
+            { label: '/fonts/', regex: /(?:["'(]|url\()\/fonts\// },
+            { label: '/paper-texture.webp', regex: /(?:["'(]|url\()\/paper-texture\.webp/ },
+          ];
+
+          for (const file of builtFiles) {
+            const content = fs.readFileSync(file, 'utf8');
+            const rel = path.relative(distDir, file);
+            for (const { label, regex } of brokenUrlPatterns) {
+              if (regex.test(content)) {
+                throw new Error(`Broken root asset URL (${label}) found in dist/${rel}`);
+              }
+            }
+          }
+
+          console.log(
+            `Verified ${requiredFiles.length} required files, /receipt-camera/ paths, JSON-LD, manifest.json, and ${builtFiles.length} HTML/CSS outputs.`
+          );
+          EOF

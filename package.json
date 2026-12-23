@@ -1,0 +1,30 @@
+{
+  "name": "receipt-camera",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:pages": "vite build --base=/receipt-camera/",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "tunnel": "npx --yes cloudflared tunnel --url http://localhost:5173",
+    "tunnel:preview": "npx --yes cloudflared tunnel --url http://localhost:4173"
+  },
+  "dependencies": {
+    "@lucide/svelte": "^1.96.0",
+    "ddot-wasm": "^0.1.2"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^29.1.1",
+    "svelte": "^5.63.0",
+    "vite": "^8.0.3",
+    "vite-plugin-wasm": "^3.6.0",
+    "vitest": "^5.1.2",
+    "workbox-build": "^7.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://xbvuno.github.io/receipt-camera/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://xbvuno.github.io/receipt-camera/og-banner.png</image:loc>
+      <image:title>RECEIPT CAMERA — 1-Bit Monochrome Thermal Camera &amp; Dithering PWA</image:title>
+      <image:caption>Real-time 1-bit monochrome thermal receipt camera and WebAssembly dithering PWA by Bruno Cerra (xbvuno).</image:caption>
+    </image:image>
+  </url>
+</urlset>

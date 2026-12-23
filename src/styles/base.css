@@ -1,0 +1,104 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-weight: inherit;
+    font-variation-settings: inherit;
+    font-feature-settings: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+p {
+    font-size: var(--text-md);
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    overscroll-behavior: none;
+}
+
+html {
+    background-color: #000000;
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+::selection {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+}
+
+input[type='text'],
+input[type='number'] {
+    background-color: var(--color-surface);
+    border: none;
+    color: var(--color-text);
+    padding: var(--space-2) var(--space-4);
+    transition: background-color 0.2s, border-color 0.2s;
+    user-select: text;
+}
+
+input[type='text']:focus,
+input[type='number']:focus,
+input[type='text']:focus-visible,
+input[type='number']:focus-visible {
+    outline: none;
+    border: 1px solid var(--color-border-focus);
+    background-color: var(--color-surface);
+}
+
+input[type='number'] {
+    text-align: right;
+    appearance: textfield;
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+canvas {
+    image-rendering: pixelated;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-text) var(--color-surface);
+    }
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+    background-color: var(--color-surface);
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--color-text);
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--color-surface);
+}
